@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Floating Love Words</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(to top, #ff4e8a, #000);
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    .word {
+      position: absolute;
+      font-size: 20px;
+      font-weight: bold;
+      animation: floatUp linear forwards;
+      white-space: nowrap;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<script>
+var words = [
+  "Love ❤️",
+  "Forever 💞",
+  "Sweetheart 💕",
+  "My Life 💖",
+  "Endless Love 💓",
+  "You & Me 💑",
+  "Together Always 💘"
+];
+
+function createWord() {
+  var word = document.createElement("div");
+  word.className = "word";
+
+  // Random text
+  word.innerHTML = words[Math.floor(Math.random() * words.length)];
+
+  // Random position
+  word.style.left = Math.random() * 100 + "vw";
+  word.style.bottom = "-20px";
+
+  // Random color
+  word.style.color = "hsl(" + Math.random() * 360 + ",100%,70%)";
+
+  // Random speed
+  var duration = Math.random() * 5 + 5;
+  word.style.animationDuration = duration + "s";
+
+  document.body.appendChild(word);
+
+  setTimeout(function() {
+    word.remove();
+  }, duration * 1000);
+}
+
+// Create words continuously
+setInterval(createWord, 500);
+</script>
+
+</body>
+</html>
